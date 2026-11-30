@@ -5,15 +5,18 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/hilmy07/products/internal/handlers"
+	"github.com/hilmy07/products/internal/repository"
+	"github.com/hilmy07/products/internal/service"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type Container struct {
 	db *pgxpool.Pool
 
-	// productRepo    *repository.ProductRepository
-	// productService *service.ProductService
-	// productHandler *handlers.ProductHandler
+	productRepo    *repository.ProductRepository
+	productService *service.ProductService
+	productHandler *handlers.ProductHandler
 }
 
 func Connect() (*pgxpool.Pool, error) {
@@ -47,5 +50,11 @@ func NewContainer(db *pgxpool.Pool) *Container {
 }
 
 func (c *Container) init() { 
-	
+	c.productRepo = repository.NewProductRepository(c.db)
+	c.productService = service.NewProductService(c.productRepo)
+	c.productHandler = handlers.NewProductHandler(c.productService)
+}
+
+func (c *Container) ProductHandler() *handlers.ProductHandler {
+	return c.productHandler
 }
