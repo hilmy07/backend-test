@@ -15,14 +15,8 @@ type ProductRepository struct {
 func (r *ProductRepository) GetAllProduct() ([]models.Product, error) {
 	rows, err := r.db.Query(context.Background(), `
         SELECT
-            id,
-            sku,
-            name,
-            price,
-            stock,
-            is_active,
-            created_at
-        FROM products
+            *
+        FROM product
         ORDER BY id ASC
     `)
 	if err != nil {
